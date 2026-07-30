@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>给你的世界</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(#05001a,#1a0033,#33001f);
+    color:white;
+    font-family:"Microsoft YaHei";
+    text-align:center;
+}
+
+
+/* 标题 */
+
+h1{
+    margin-top:120px;
+    font-size:38px;
+}
+
+
+/* 文字 */
+
+#text{
+    margin:40px auto;
+    width:80%;
+    font-size:22px;
+    line-height:2;
+}
+
+
+/* 爱心 */
+
+.heart{
+
+    position:absolute;
+
+    color:#ff4d88;
+
+    font-size:30px;
+
+    animation:fall linear infinite;
+
+}
+
+
+@keyframes fall{
+
+0%{
+    transform:translateY(-50px) rotate(0deg);
+    opacity:1;
+}
+
+100%{
+
+    transform:translateY(100vh) rotate(360deg);
+
+    opacity:0;
+
+}
+
+}
+
+
+/* 星星 */
+
+.star{
+
+position:absolute;
+
+width:3px;
+
+height:3px;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+
+@keyframes twinkle{
+
+from{
+opacity:0.2;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>
+❤️ 给你的世界 ❤️
+</h1>
+
+
+<div id="text"></div>
+
+
+
+<script>
+
+
+// 打字效果
+
+let words=
+"每一个生命，都拥有自己的世界。\\n\\n在你的世界里，你是唯一的主角。\\n\\n希望你的世界永远有光，有温暖，有喜欢的人。";
+
+
+let index=0;
+
+
+function typing(){
+
+if(index<words.length){
+
+document.getElementById("text").innerHTML +=
+words[index]=="\\n" ? "<br>" : words[index];
+
+index++;
+
+setTimeout(typing,100);
+
+}
+
+}
+
+
+typing();
+
+
+
+
+// 爱心动画
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+
+heart.style.fontSize=
+(15+Math.random()*30)+"px";
+
+
+document.body.appendChild(heart);
+
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+
+}
+
+
+setInterval(createHeart,300);
+
+
+
+
+// 星空
+
+for(let i=0;i<100;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+
+document.body.appendChild(star);
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
